@@ -1,0 +1,53 @@
+{
+  "appId": "com.proctorai.securebrowser",
+  "productName": "ProctorAI Secure Browser",
+  "copyright": "Copyright © 2026 ProctorAI",
+  "asar": true,
+  "compression": "maximum",
+  "directories": {
+    "output": "dist",
+    "buildResources": "assets"
+  },
+  "files": [
+    "main.js",
+    "preload.js",
+    "renderer/**/*",
+    "assets/**/*",
+    "config.json",
+    "config.example.json",
+    "windows-lockdown/**/*",
+    "*.bat",
+    "node_modules/**/*",
+    "package.json"
+  ],
+  "extraResources": [],
+  "win": {
+    "target": [
+      {
+        "target": "nsis",
+        "arch": ["x64"]
+      },
+      {
+        "target": "portable",
+        "arch": ["x64"]
+      }
+    ],
+    "icon": "assets/icon.ico",
+    "requestedExecutionLevel": "requireAdministrator",
+    "signAndEditExecutable": false
+  },
+  "nsis": {
+    "oneClick": false,
+    "allowElevation": true,
+    "allowToChangeInstallationDirectory": true,
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true,
+    "shortcutName": "ProctorAI Secure Browser",
+    "installerIcon": "assets/icon.ico",
+    "uninstallerIcon": "assets/icon.ico",
+    "installerHeader": "assets/installer-header.bmp",
+    "deleteAppDataOnUninstall": false,
+    "include": "installer.nsh"
+  },
+  "publish": null
+}

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline'">
+  <title>ProctorAI — Initializing</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      overflow: hidden;
+      -webkit-app-region: drag;
+    }
+
+    .card {
+      background: linear-gradient(135deg, rgba(15,23,42,0.97) 0%, rgba(30,41,59,0.97) 100%);
+      border: 1px solid rgba(99,102,241,0.35);
+      border-radius: 20px;
+      padding: 48px 52px;
+      width: 480px;
+      text-align: center;
+      box-shadow:
+        0 0 0 1px rgba(99,102,241,0.15),
+        0 25px 60px rgba(0,0,0,0.6),
+        inset 0 1px 0 rgba(255,255,255,0.06);
+      animation: fadeIn 0.5s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .shield-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 28px;
+    }
+
+    .shield-pulse {
+      position: absolute;
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: rgba(99,102,241,0.15);
+      animation: pulse 2s ease-in-out infinite;
+    }
+    .shield-pulse:nth-child(2) { animation-delay: 0.4s; transform: scale(1.25); opacity: 0.5; }
+    .shield-pulse:nth-child(3) { animation-delay: 0.8s; transform: scale(1.55); opacity: 0.25; }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1);    opacity: 0.6; }
+      50%       { transform: scale(1.15); opacity: 0.2; }
+    }
+
+    .shield-icon {
+      position: relative;
+      z-index: 10;
+      width: 62px;
+      height: 62px;
+    }
+
+    .brand-name {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, #818cf8 0%, #6366f1 50%, #4f46e5 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 6px;
+    }
+
+    .brand-tagline {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: rgba(148,163,184,0.7);
+      margin-bottom: 36px;
+    }
+
+    .status-list {
+      list-style: none;
+      text-align: left;
+      margin-bottom: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .status-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: rgba(148,163,184,0.6);
+      transition: color 0.3s ease;
+    }
+
+    .status-item.done {
+      color: #94a3b8;
+    }
+
+    .status-item .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(99,102,241,0.3);
+      flex-shrink: 0;
+      transition: background 0.3s ease;
+    }
+
+    .status-item.done .dot {
+      background: #6366f1;
+      box-shadow: 0 0 8px rgba(99,102,241,0.6);
+    }
+
+    .status-item.active .dot {
+      background: #f59e0b;
+      box-shadow: 0 0 8px rgba(245,158,11,0.6);
+      animation: blink 0.6s ease infinite alternate;
+    }
+    @keyframes blink { from { opacity: 1; } to { opacity: 0.3; } }
+
+    .progress-bar {
+      background: rgba(30,41,59,0.8);
+      border-radius: 99px;
+      height: 4px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #4f46e5, #818cf8);
+      transition: width 0.4s ease;
+      box-shadow: 0 0 12px rgba(99,102,241,0.6);
+    }
+
+    .footer-text {
+      font-size: 11px;
+      color: rgba(100,116,139,0.6);
+      letter-spacing: 0.5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="shield-wrap">
+      <div class="shield-pulse"></div>
+      <div class="shield-pulse"></div>
+      <div class="shield-pulse"></div>
+      <svg class="shield-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M32 4L8 14v18c0 13.3 10.3 25.7 24 29 13.7-3.3 24-15.7 24-29V14L32 4z"
+              fill="url(#sg)" stroke="rgba(99,102,241,0.5)" stroke-width="1.5"/>
+        <path d="M22 32l7 7 13-13" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <defs>
+          <linearGradient id="sg" x1="8" y1="4" x2="56" y2="61" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#4f46e5"/>
+            <stop offset="100%" stop-color="#1e1b4b"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+
+    <div class="brand-name">ProctorAI</div>
+    <div class="brand-tagline">Secure Exam Browser</div>
+
+    <ul class="status-list" id="statusList">
+      <li class="status-item active" id="s0"><span class="dot"></span> Initializing secure environment…</li>
+      <li class="status-item"        id="s1"><span class="dot"></span> Applying lockdown policies…</li>
+      <li class="status-item"        id="s2"><span class="dot"></span> Connecting to ProctorAI backend…</li>
+      <li class="status-item"        id="s3"><span class="dot"></span> Verifying display configuration…</li>
+      <li class="status-item"        id="s4"><span class="dot"></span> Launching exam environment…</li>
+    </ul>
+
+    <div class="progress-bar">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <div class="footer-text">Academic integrity, enforced.</div>
+  </div>
+
+  <script>
+    const steps = document.querySelectorAll('.status-item')
+    const fill  = document.getElementById('progressFill')
+    const total = steps.length
+
+    function advance(i) {
+      if (i > 0) {
+        steps[i - 1].classList.remove('active')
+        steps[i - 1].classList.add('done')
+      }
+      if (i < total) {
+        steps[i].classList.add('active')
+        fill.style.width = ((i + 1) / total * 100) + '%'
+      } else {
+        fill.style.width = '100%'
+      }
+    }
+
+    const delays = [0, 600, 1200, 1900, 2500]
+    delays.forEach((d, i) => setTimeout(() => advance(i), d))
+    setTimeout(() => {
+      steps[total - 1].classList.remove('active')
+      steps[total - 1].classList.add('done')
+    }, 3000)
+  </script>
+</body>
+</html>

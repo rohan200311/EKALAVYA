@@ -1,0 +1,12 @@
+
+[SecureBrowser] Loaded frontend: file:///D:/hack/hackhavie/ProctorAI_HACKHIVE2k26/proctorAI/frontend/dist/index.html
+[Renderer:warning] %cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security
+  Policy set or a policy with "unsafe-eval" enabled. This exposes users of
+  this app to unnecessary security risks.
+
+For more information and help, consult
+https://electronjs.org/docs/tutorial/security.
+This warning will not show up
+once the app is packaged. (node:electron/js2c/sandbox_bundle:2)
+[SecureBrowser] WS connected: ws://localhost:8000/ws/alice?role=student
+[Renderer:info] [WS] connected ws://localhost:8000/ws/alice?role=student (file:///D:/hack/hackhavie/ProctorAI_HACKHIVE2k26/proctorAI/frontend/dist/assets/index-BamiZnCh.js:490)

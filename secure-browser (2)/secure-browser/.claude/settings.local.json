@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dir \"d:\\\\hack\\\\hackhavie\\\\ProctorAI_HACKHIVE2k26\\\\proctorAI\\\\secure-browser\")",
+      "Bash(dir \"d:\\\\hack\\\\hackhavie\\\\ProctorAI_HACKHIVE2k26\\\\proctorAI\" /b)",
+      "PowerShell(Get-ChildItem \"d:\\\\hack\\\\hackhavie\\\\ProctorAI_HACKHIVE2k26\\\\proctorAI\\\\frontend\" -Recurse -Depth 2 | Where-Object {!$_.PSIsContainer} | Select-Object FullName | Head -30)",
+      "Read(//d/hack/hackhavie/ProctorAI_HACKHIVE2k26/proctorAI/**)",
+      "PowerShell(Get-ChildItem \"d:\\\\hack\\\\hackhavie\\\\ProctorAI_HACKHIVE2k26\\\\proctorAI\\\\frontend\" -Recurse -Depth 2 | Where-Object {-not $_.PSIsContainer} | Select-Object FullName -First 30)",
+      "PowerShell(cmd /c dir \"d:\\\\hack\\\\hackhavie\\\\ProctorAI_HACKHIVE2k26\\\\proctorAI\\\\frontend\")"
+    ]
+  }
+}

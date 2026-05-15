@@ -1,0 +1,4 @@
+{
+  "frontendUrl": "https://proctorai-ten.vercel.app/",
+  "backendWs": "wss://proctorai-hackhive2k26-backend.onrender.com"
+}

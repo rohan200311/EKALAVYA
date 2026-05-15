@@ -1,0 +1,4 @@
+{
+  "frontendUrl": "http://localhost:3000/",
+  "backendWs": "ws://localhost:3000"
+}

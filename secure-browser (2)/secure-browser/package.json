@@ -1,0 +1,65 @@
+{
+  "name": "proctorai-secure-browser",
+  "version": "1.0.0",
+  "description": "ProctorAI Secure Exam Browser — Lockdown exam environment",
+  "main": "main.js",
+  "author": "ProctorAI Team",
+  "license": "MIT",
+  "scripts": {
+    "start": "set ELECTRON_RUN_AS_NODE=&& electron .",
+    "dev": "set ELECTRON_RUN_AS_NODE=&& electron . --dev",
+    "lockdown:apply": "powershell -NoProfile -ExecutionPolicy Bypass -File windows-lockdown/Apply-Lockdown.ps1 -ForceInternalDisplay -RestartExplorer",
+    "lockdown:remove": "powershell -NoProfile -ExecutionPolicy Bypass -File windows-lockdown/Remove-Lockdown.ps1 -RestartExplorer",
+    "lockdown:start": "powershell -NoProfile -ExecutionPolicy Bypass -File windows-lockdown/Start-LockedExam.ps1 -ForceInternalDisplay -StopExplorer",
+    "build": "electron-builder",
+    "build:win": "electron-builder --win",
+    "pack": "electron-builder --dir"
+  },
+  "dependencies": {
+    "ws": "^8.17.0"
+  },
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.proctorai.securebrowser",
+    "productName": "ProctorAI Secure Browser",
+    "copyright": "Copyright © 2026 ProctorAI",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer/**/*",
+      "assets/**/*",
+      "config.json",
+      "config.example.json",
+      "windows-lockdown/**/*",
+      "*.bat"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        },
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "assets/icon.ico",
+      "requestedExecutionLevel": "requireAdministrator"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowElevation": true,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "ProctorAI Secure Browser"
+    }
+  }
+}

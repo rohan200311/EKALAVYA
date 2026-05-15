@@ -1,0 +1,7 @@
+{
+  "name": "test",
+  "dependencies": {
+    "ws": "^8.18.0",
+    "@google/genai": "1.29.0"
+  }
+}
